@@ -332,15 +332,15 @@ These are **candidate mechanisms**, not diagnosed defects of F1. Its passive dim
 
 A simplified local joint model around a constant target is:
 
-$
+$$
 I\ddot q+c\dot q+k(q-q_d)=0
-$
+$$
 
 where $I$ is rotational inertia, $c$ is effective damping, $k$ is effective stiffness and $q_d$ is the commanded equilibrium position. For positive $I$ and $k$, the linearized damping ratio is:
 
-$
+$$
 \zeta=\frac{c}{2\sqrt{kI}}
-$
+$$
 
 When the damping ratio is between zero and one, the idealized system can exhibit decaying oscillation. Persistent non-decaying trembling cannot be explained by a stable, damped free response alone; it may involve continuing excitation, nonlinear friction, feedback instability or other effects. This single-joint model illustrates a principle rather than identifying the dynamics of either product.
 
