@@ -312,6 +312,62 @@ F1 also explicitly targets serviceability through modular tendon routing. Tesla'
 
 **Conclusion:** F1 offers a more detailed publicly reported specification and a distinctive compliant joint architecture. Neither dexterity nor system-level superiority over Optimus can be established without matched task, force, endurance and cost benchmarks.
 
+#### 4.8.4 Motion stability and engineering maturity
+
+**Qualitative video observation (December 2026).** The F1 demonstration referenced above was reported by the viewer to exhibit persistent visible finger trembling during motion. This is a potentially important engineering concern, rather than a benefit of additional degrees of freedom. The original video could not be independently inspected frame by frame for this assessment; no measured oscillation amplitude, frequency, settling time or matched Optimus comparison is available.
+
+A mature dexterous hand should demonstrate smooth commanded motion, stable holding, repeatable trajectories and controlled contact compliance. Persistent trembling, especially during steady holding or slow unloaded motion, deserves investigation.
+
+| Observed behavior | Possible explanation |
+|---|---|
+| Trembling while holding a fixed pose | Noisy target signals, feedback noise or a control limit cycle |
+| Oscillation after stopping | Insufficient damping or an excited mechanical mode |
+| Irregular motion at low speed | Tendon stick-slip, backlash or slack |
+| Fingers shaking when another finger moves | Mechanical coupling or shared transmission compliance |
+| Continuous corrective movement | Controller tuning, teleoperation input jitter or insufficient filtering |
+
+These are **candidate mechanisms**, not diagnosed defects of F1. Its passive dimensions and flexible joints may improve adaptive grasping, but may also introduce additional mechanical modes requiring stabilization. A teleoperation demonstration can include jitter originating outside the hand itself.
+
+##### Stiffness, damping and control response
+
+A simplified local joint model around a constant target is:
+
+$
+I\ddot q+c\dot q+k(q-q_d)=0
+$
+
+where $I$ is rotational inertia, $c$ is effective damping, $k$ is effective stiffness and $q_d$ is the commanded equilibrium position. For positive $I$ and $k$, the linearized damping ratio is:
+
+$
+\zeta=\frac{c}{2\sqrt{kI}}
+$
+
+When the damping ratio is between zero and one, the idealized system can exhibit decaying oscillation. Persistent non-decaying trembling cannot be explained by a stable, damped free response alone; it may involve continuing excitation, nonlinear friction, feedback instability or other effects. This single-joint model illustrates a principle rather than identifying the dynamics of either product.
+
+![Illustrative well-damped versus oscillatory joint response](assets/f1-motion-stability.svg)
+
+*Illustrative response curves, not measured Optimus or F1 performance.*
+
+**Compliance is useful. Uncontrolled compliance is not.** Mechanical oscillation, hysteresis and inconsistent response can also complicate system identification, learning-based manipulation and sim-to-real transfer.
+
+##### Practical evaluation
+
+| Priority | Engineering metric | Example measurement |
+|---:|---|---|
+| 1 | Motion stability | Steady-state RMS position error, vibration amplitude and settling time |
+| 2 | Position and force accuracy | Tracking error and fingertip force error |
+| 3 | Repeatability | Dispersion of repeated fingertip trajectories and poses |
+| 4 | Reliability | Grasp success, endurance and failure recovery |
+| 5 | Useful dexterity | In-hand manipulation success and controllable workspace |
+| 6 | Power density | Force and speed relative to mass and power |
+| 7 | Nominal DoF | Total and independently controllable dimensions, reported separately |
+
+A meaningful comparison requires identical motion commands, velocities, loads and tasks, with both autonomous and teleoperated tests where possible. In particular, compare unloaded slow trajectories, fixed-pose holding, step responses and repeated object manipulation.
+
+**Assessment:** The reported trembling is more concerning than the headline 37-DoF specification is impressive. If it is representative of normal operation, and Optimus demonstrates smoother, more accurate and more repeatable manipulation under comparable conditions, Optimus would be preferable on those engineering criteria. The available observation is not sufficient to establish overall product superiority.
+
+**Mechanical freedom is not equivalent to controllable dexterity. A sophisticated mechanical design is not necessarily a mature engineering product. Innovation and engineering quality are different things.**
+
 Sources (December 9, 2026):
 
 - [Hyperhands official launch release](https://www.prnewswire.com/ae/news-releases/hyperhands-debuts-world-first-pin-free-tendon-driven-f1-dexterous-hand-at-gitex-global-2026-bringing-commercial-orders-and-global-ambitions-to-dubai-302962140.html)
